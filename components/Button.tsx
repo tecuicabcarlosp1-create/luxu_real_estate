@@ -12,12 +12,12 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-colors rounded-md focus:outline-none'
+  const baseStyles = 'inline-flex items-center justify-center font-heading font-semibold transition-all duration-300 rounded-full focus:outline-none hover:scale-105 active:scale-95'
   
   const variants = {
-    primary: 'bg-primary text-bg-dark hover:bg-opacity-90',
-    outline: 'border border-primary text-primary hover:bg-primary hover:text-bg-dark',
-    ghost: 'bg-transparent text-primary hover:bg-bg-light',
+    primary: 'bg-mosque text-primary border-2 border-primary hover:bg-primary hover:text-mosque shadow-lg',
+    outline: 'border-2 border-mosque text-mosque hover:bg-mosque hover:text-primary',
+    ghost: 'bg-transparent text-mosque hover:bg-white/20 backdrop-blur-sm',
   }
 
   const sizes = {

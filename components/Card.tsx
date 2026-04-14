@@ -11,9 +11,9 @@ export const Card: React.FC<CardProps> = ({
   className = '',
   noPadding = false,
 }) => {
-  const baseStyles = 'bg-white rounded-lg shadow-card overflow-hidden transition-shadow hover:shadow-soft'
-  const paddingStyles = noPadding ? '' : 'p-6'
-  const combinedStyles = `${baseStyles} ${paddingStyles} ${className}`
+  const baseStyles = 'bg-white/40 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-primary/20'
+  const paddingStyles = noPadding ? '' : 'p-8'
+  const combinedStyles = `${baseStyles} ${paddingStyles} ${className} font-heading`
 
   return (
     <div className={combinedStyles}>

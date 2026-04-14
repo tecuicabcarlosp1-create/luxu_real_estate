@@ -3,21 +3,26 @@ import { LoginForm } from '@/components/LoginForm'
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-bg-light">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-mosque/5 to-transparent pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-1/3 h-2/3 bg-gradient-to-tr from-primary/10 to-transparent pointer-events-none rounded-full blur-3xl opacity-50 -translate-x-1/2 translate-y-1/2"></div>
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background">
+      {/* Editorial background elements */}
+      <div className="absolute inset-0 bg-[var(--bg-mesh)] opacity-40 pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
       
-      <div className="w-full py-20 px-4 relative z-10">
+      <div className="w-full py-20 px-4 relative z-10 flex flex-col items-center">
         <LoginForm />
         
-        <div className="mt-12 text-center">
-          <p className="text-nordic-muted text-sm max-w-xs mx-auto">
-            By signing in, you agree to our 
-            <a href="#" className="text-nordic-dark font-semibold hover:underline mx-1">Terms of Service</a> 
+        <div className="mt-16 text-center max-w-xs mx-auto space-y-4">
+          <p className="text-nordic-muted text-xs font-heading italic">
+            Experience the peak of elite living. By entering, you agree to our 
+            <a href="#" className="text-mosque font-bold not-italic hover:underline mx-1">Terms</a> 
             and 
-            <a href="#" className="text-nordic-dark font-semibold hover:underline ml-1">Privacy Policy</a>.
+            <a href="#" className="text-mosque font-bold not-italic hover:underline ml-1">Privacy</a>.
           </p>
+          <div className="flex justify-center gap-4 opacity-20">
+             <span className="material-icons text-mosque">diamond</span>
+             <span className="material-icons text-mosque">star</span>
+             <span className="material-icons text-mosque">shield</span>
+          </div>
         </div>
       </div>
     </div>
