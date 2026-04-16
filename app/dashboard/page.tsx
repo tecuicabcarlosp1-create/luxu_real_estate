@@ -34,11 +34,11 @@ export default function Dashboard() {
           .from('profiles')
           .select('*')
           .eq('id', user.id)
-          .single()
+          .maybeSingle()
         
         if (error) {
           console.error('Error fetching profile:', error)
-        } else {
+        } else if (data) {
           setProfile(data)
         }
       } catch (e) {

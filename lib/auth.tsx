@@ -8,10 +8,16 @@ interface AuthContextType {
   user: any | null
   session: any | null
   isLoading: boolean
+  logout: () => Promise<void>
 }
 
 // Create the context with a default value
-const AuthContext = createContext<AuthContextType>({ user: null, session: null, isLoading: true })
+const AuthContext = createContext<AuthContextType>({ 
+  user: null, 
+  session: null, 
+  isLoading: true,
+  logout: async () => {} 
+})
 
 // Custom hook to use the auth context
 export const useAuth = () => useContext(AuthContext)
@@ -21,6 +27,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<any | null>(null)
   const [session, setSession] = useState<any | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+
+  const logout = async () => {
+    try {
+      await supabase.auth.signOut()
+      setUser(null)
+      setSession(null)
+      window.location.href = '/'
+    } catch (error) {
+      console.error('Error logging out:', error)
+    }
+  }
 
   useEffect(() => {
     const fetchSession = async () => {
@@ -42,8 +59,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const { data: authListener } = supabase.auth.onAuthStateChange((event, currentSession) => {
       setSession(currentSession)
       setUser(currentSession?.user ?? null)
-      // Decide if loading state should be reset here based on UX needs
-      // For simplicity, we'll keep isLoading false after initial load
+      
+      if (event === 'SIGNED_OUT') {
+        setUser(null)
+        setSession(null)
+      }
     })
 
     // Cleanup listener on component unmount
@@ -53,7 +73,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, session, isLoading }}>
+    <AuthContext.Provider value={{ user, session, isLoading, logout }}>
       {children}
     </AuthContext.Provider>
   )
@@ -66,7 +86,11 @@ export async function signInWithGoogle() {
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: `${window.location.origin}/auth/callback`
+      redirectTo: `${window.location.origin}/auth/callback`,
+      queryParams: {
+        access_type: 'offline',
+        prompt: 'consent',
+      },
     }
   })
 
@@ -83,7 +107,7 @@ export async function signInWithGitHub() {
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'github',
     options: {
-      redirectTo: `${window.location.origin}/auth/callback`
+      redirectTo: `${window.location.origin}/auth/callback`,
     }
   })
 
